@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0e12">
+<meta name="format-detection" content="telephone=no,email=no">
+<title>末班车 2026 · 双人票</title>
+<meta name="description" content="2026 最后一班车，双人票。两位乘客，请上车。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e12'/%3E%3Crect x='5' y='9' width='22' height='14' rx='2' fill='%23efe6d3'/%3E%3Crect x='5' y='9' width='22' height='4.5' rx='2' fill='%23b8402e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/serif-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="boot" aria-hidden="true"><p class="mono">LAST TRAIN · 2026</p></div>
+<div id="app" data-scene="station">
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <div id="grain" aria-hidden="true"></div>
+
+  <main id="stage">
+
+    <!-- 00 站台 -->
+    <section class="scene" id="s-station" data-scene="station" aria-label="站台">
+      <div class="st-top" data-anim>
+        <p class="mono tag">LAST TRAIN · 2026</p>
+        <div class="clock" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle class="ck-face" cx="24" cy="24" r="21"/>
+            <g class="ck-ticks">
+              <path d="M24 4v3M24 41v3M4 24h3M41 24h3"/>
+            </g>
+            <line class="ck-hand ck-h" id="ck-h" x1="24" y1="24" x2="24" y2="14"/>
+            <line class="ck-hand ck-m" id="ck-m" x1="24" y1="24" x2="24" y2="10"/>
+            <line class="ck-hand ck-s" id="ck-s" x1="24" y1="27" x2="24" y2="8"/>
+            <circle class="ck-pin" cx="24" cy="24" r="1.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="st-hero">
+        <p class="year" aria-hidden="true"><span data-anim>2</span><span data-anim>0</span><span data-anim>2</span><span data-anim>6</span></p>
+        <h1 class="vtitle" aria-label="末班车"><span data-anim>末</span><span data-anim>班</span><span data-anim>车</span></h1>
+      </div>
+
+      <div class="st-copy">
+        <p class="hand lead" data-anim>两位乘客，请上车。</p>
+        <p class="mono note" data-anim>23:59 出发 · 00:00 到达 · 不设补票</p>
+      </div>
+
+      <div class="st-platform" data-anim>
+        <svg class="platform" viewBox="0 0 375 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#e8b46a" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#e8b46a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="beam" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#f3d9a6" stop-opacity="0"/>
+              <stop offset="1" stop-color="#f3d9a6" stop-opacity=".5"/>
+            </linearGradient>
+          </defs>
+          <path class="moon" d="M312 22a12 12 0 1 0 11 17 14 14 0 0 1-11-17z"/>
+          <g class="lamp">
+            <path class="lamp-post" d="M58 124V48c0-6 4-10 10-10h8"/>
+            <circle class="lamp-halo" cx="80" cy="40" r="34" fill="url(#halo)"/>
+            <rect class="lamp-head" x="74" y="36" width="14" height="5" rx="2"/>
+          </g>
+          <path class="edge" d="M0 124h375"/>
+          <path class="ties" d="M0 133h375"/>
+          <path class="rail" d="M0 129h375M0 138h375"/>
+          <g class="train">
+            <path class="beam-cone" d="M452 100 L520 84 L520 126 L452 118z" fill="url(#beam)"/>
+            <rect class="car" x="0" y="92" width="140" height="34" rx="5"/>
+            <rect class="car" x="146" y="92" width="140" height="34" rx="5"/>
+            <rect class="car" x="292" y="92" width="140" height="34" rx="5"/>
+            <g class="wins">
+              <rect class="win" x="12" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="46" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="80" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="114" y="99" width="16" height="10" rx="1.5"/>
+              <rect class="win" x="158" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="192" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="226" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="260" y="99" width="16" height="10" rx="1.5"/>
+              <rect class="win" x="304" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="338" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="372" y="99" width="22" height="10" rx="1.5"/>
+              <rect class="win" x="406" y="99" width="16" height="10" rx="1.5"/>
+            </g>
+            <rect class="stripe" x="0" y="116" width="140" height="3"/>
+            <rect class="stripe" x="146" y="116" width="140" height="3"/>
+            <rect class="stripe" x="292" y="116" width="140" height="3"/>
+            <circle class="headlight" cx="431" cy="110" r="2.6"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="st-cta" data-anim>
+        <button class="btn btn-ink" data-go="ticket" data-via="train">取票</button>
+        <button class="btn btn-ghost" id="btn-resume" hidden>我有票，进站</button>
+        <p class="tiny">把手机放在两个人中间，或者递给 TA。</p>
+      </div>
+    </section>
+
+    <!-- 01 取票 -->
+    <section class="scene" id="s-ticket" data-scene="ticket" aria-label="取票">
+      <header class="s-head" data-anim>
+        <p class="mono eyebrow">取票 · TICKET</p>
+        <h2 class="s-title">填一张双人票</h2>
+      </header>
+
+      <form class="tk-form" id="tk-form" autocomplete="off" novalidate data-anim>
+        <div class="field">
+          <label for="in-a">乘客 A</label>
+          <input id="in-a" name="a" type="text" maxlength="8" placeholder="你的名字" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="in-b">乘客 B</label>
+          <input id="in-b" name="b" type="text" maxlength="8" placeholder="TA 的名字" enterkeyhint="done">
+        </div>
+        <fieldset class="pick" data-pick="0"><legend></legend><div class="chips" role="radiogroup"></div></fieldset>
+        <fieldset class="pick" data-pick="1"><legend></legend><div class="chips" role="radiogroup"></div></fieldset>
+        <fieldset class="pick" data-pick="2"><legend></legend><div class="chips" role="radiogroup"></div></fieldset>
+        <p class="form-hint hand" id="tk-hint" aria-live="polite"></p>
+        <div class="row">
+          <button class="btn btn-ink" type="submit">出票</button>
+          <button class="link" type="button" id="btn-fill-demo">随便填填</button>
+        </div>
+      </form>
+
+      <div class="tk-out" id="tk-out" hidden>
+        <div class="tk-slot" aria-hidden="true"></div>
+        <div class="tk-printer">
+          <div class="ticket" id="tk-printed"></div>
+        </div>
+        <div class="row row-center">
+          <button class="btn btn-ink" data-go="gate" data-via="train">去检票</button>
+          <button class="link" id="btn-edit">改一下</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 检票 -->
+    <section class="scene" id="s-gate" data-scene="gate" aria-label="检票">
+      <div class="half half-a" data-who="a">
+        <p class="who" data-name="a">乘客 A</p>
+        <p class="mono pad-seat" data-seat="a">07 车 13A 座</p>
+        <div class="pad" data-pad="a" role="button" tabindex="0" aria-label="按住检票">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="pad-track" cx="60" cy="60" r="54"/>
+            <circle class="pad-prog" cx="60" cy="60" r="54"/>
+          </svg>
+          <span class="pad-label">按住</span>
+          <span class="gate-stamp" aria-hidden="true">已检票</span>
+        </div>
+        <p class="pad-hint mono" data-hint="a">HOLD</p>
+      </div>
+
+      <div class="gate-mid">
+        <span class="mono">检票口 <b id="gate-no">07</b></span>
+        <i class="gate-line"></i>
+        <span class="mono" id="gate-msg">两个人，同时按住</span>
+      </div>
+
+      <div class="half half-b" data-who="b">
+        <p class="who" data-name="b">乘客 B</p>
+        <p class="mono pad-seat" data-seat="b">07 车 13B 座</p>
+        <div class="pad" data-pad="b" role="button" tabindex="0" aria-label="按住检票">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="pad-track" cx="60" cy="60" r="54"/>
+            <circle class="pad-prog" cx="60" cy="60" r="54"/>
+          </svg>
+          <span class="pad-label">按住</span>
+          <span class="gate-stamp" aria-hidden="true">已检票</span>
+        </div>
+        <p class="pad-hint mono" data-hint="b">HOLD</p>
+      </div>
+
+      <div class="gate-links">
+        <button class="link" id="btn-solo">只有我一个人？</button>
+        <button class="link" id="btn-face">面对面坐</button>
+        <button class="link" data-go="station" data-via="doors">回站台</button>
+      </div>
+    </section>
+
+    <!-- 03 默契 -->
+    <section class="scene" id="s-quiz" data-scene="quiz" aria-label="默契">
+      <header class="s-head" data-anim>
+        <p class="mono eyebrow">默契 · SYNC</p>
+        <h2 class="s-title" id="q-title">猜猜 TA 会选哪个</h2>
+      </header>
+      <div class="q-body" id="q-body"></div>
+    </section>
+
+    <!-- 04 胶囊 -->
+    <section class="scene" id="s-capsule" data-scene="capsule" aria-label="胶囊">
+      <header class="s-head" data-anim>
+        <p class="mono eyebrow">胶囊 · CAPSULE</p>
+        <h2 class="s-title">写给 2027</h2>
+        <p class="s-desc hand">一人一句，写完封存，零点再拆。</p>
+      </header>
+
+      <div class="caps" id="caps">
+        <article class="cap is-writing" data-who="a">
+          <div class="cap-write">
+            <p class="who" data-name="a">乘客 A</p>
+            <span class="mono cap-count">0/40</span>
+            <textarea maxlength="40" rows="2" placeholder="写一句给 2027。"></textarea>
+          </div>
+          <div class="cap-sealed">
+            <div class="env"><div class="env-flap"></div><div class="seal">2027</div></div>
+            <p class="cap-note mono">已封存</p>
+          </div>
+          <div class="cap-open">
+            <p class="cap-text"></p>
+            <p class="cap-from mono"></p>
+          </div>
+        </article>
+        <article class="cap is-writing" data-who="b">
+          <div class="cap-write">
+            <p class="who" data-name="b">乘客 B</p>
+            <span class="mono cap-count">0/40</span>
+            <textarea maxlength="40" rows="2" placeholder="写一句给 2027。"></textarea>
+          </div>
+          <div class="cap-sealed">
+            <div class="env"><div class="env-flap"></div><div class="seal">2027</div></div>
+            <p class="cap-note mono">已封存</p>
+          </div>
+          <div class="cap-open">
+            <p class="cap-text"></p>
+            <p class="cap-from mono"></p>
+          </div>
+        </article>
+      </div>
+
+      <p class="form-hint hand" id="cap-hint" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn btn-ink" id="btn-seal">封存</button>
+        <button class="btn btn-ink" id="btn-open" hidden>拆开</button>
+        <button class="link" id="btn-early" hidden>提前拆（少点悬念）</button>
+        <button class="link" id="btn-reseal" hidden>重新写</button>
+        <button class="btn btn-ghost" data-go="midnight" data-via="train" id="btn-cap-next" hidden>去零点</button>
+      </div>
+    </section>
+
+    <!-- 05 零点 -->
+    <section class="scene" id="s-midnight" data-scene="midnight" aria-label="零点">
+      <header class="s-head" data-anim>
+        <p class="mono eyebrow">零点 · MIDNIGHT</p>
+        <h2 class="s-title" id="cd-title">距 2027 还有</h2>
+      </header>
+
+      <div class="count" id="count" data-anim>
+        <div class="unit"><b id="cd-d">00</b><span>天</span></div>
+        <div class="unit"><b id="cd-h">00</b><span>时</span></div>
+        <div class="unit"><b id="cd-m">00</b><span>分</span></div>
+        <div class="unit"><b id="cd-s">00</b><span>秒</span></div>
+      </div>
+      <p class="mono yprog" id="yprog" data-anim>2026 已过 99.9%</p>
+
+      <div class="stage-tk" data-anim>
+        <div class="ticket" id="tk-tear"></div>
+        <div class="ny" id="ny" aria-hidden="true">
+          <p class="ny-year">2027</p>
+          <p class="ny-title">新年快乐</p>
+          <p class="ny-names" id="ny-names"></p>
+        </div>
+      </div>
+
+      <p class="hand hint" id="cd-hint" data-anim>到点撕票。</p>
+
+      <div class="row">
+        <button class="btn btn-ink" id="btn-tear" hidden>撕票</button>
+        <button class="btn btn-ink" data-go="stub" id="btn-stub" hidden>留一张票根</button>
+        <button class="link" id="btn-rehearse">先彩排一遍</button>
+        <button class="link" id="btn-fw" hidden>再放一次烟花</button>
+        <button class="link" id="btn-sound" type="button">声音：开</button>
+        <button class="link" id="btn-share2">把票发给 TA</button>
+      </div>
+    </section>
+
+    <!-- 06 票根 -->
+    <section class="scene" id="s-stub" data-scene="stub" aria-label="票根">
+      <header class="s-head" data-anim>
+        <p class="mono eyebrow">票根 · STUB</p>
+        <h2 class="s-title">收好</h2>
+      </header>
+      <figure class="card" data-anim>
+        <img id="card-img" alt="跨年票根" decoding="async">
+      </figure>
+      <div class="card-empty" id="card-empty" hidden>
+        <div class="ghost-tk"><p class="mono">还没有票</p></div>
+        <button class="btn btn-ink" data-go="ticket" data-via="doors">去取票</button>
+      </div>
+      <p class="hand hint" data-anim>长按图片保存。</p>
+      <div class="row row-2">
+        <button class="btn btn-ink" id="btn-copy">复制链接给 TA</button>
+        <button class="btn btn-ghost" id="btn-save">保存图片</button>
+      </div>
+      <div class="row">
+        <button class="link" id="btn-again">再放一次烟花</button>
+      </div>
+
+      <!-- 2027 新年签：十二支签，抽一支 3D 翻牌 -->
+      <section class="fortune" id="fortune" aria-label="2027 新年签" hidden>
+        <header class="f-head" data-anim>
+          <p class="mono eyebrow">新年签 · FORTUNE</p>
+          <h3 class="f-title">2027 新年签</h3>
+          <p class="hand f-sub" id="f-sub">十二支签，抽一支带走。</p>
+        </header>
+        <div class="f-sticks" id="f-sticks" role="group" aria-label="十二支签"></div>
+        <div class="f-stage" id="f-stage" hidden>
+          <button class="f-card" id="f-card" type="button" aria-label="翻开签文">
+            <span class="f-inner">
+              <span class="f-face f-front">
+                <span class="mono f-no" id="f-front-no">第 01 签</span>
+                <span class="f-big" id="f-front-big">2027</span>
+                <span class="mono f-tap">点一下翻开</span>
+              </span>
+              <span class="f-face f-back">
+                <span class="mono f-lv" id="f-lv">上上签</span>
+                <span class="f-name" id="f-name">签题</span>
+                <span class="f-text" id="f-text">签文</span>
+                <span class="mono f-mark">2027 · NEW YEAR LOT</span>
+              </span>
+            </span>
+          </button>
+          <button class="link" id="f-redraw" type="button" hidden>收起来，换一签</button>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <nav id="line" aria-label="站点">
+    <ol>
+      <li data-go="station"><i></i><span>站台</span></li>
+      <li data-go="ticket"><i></i><span>取票</span></li>
+      <li data-go="gate"><i></i><span>检票</span></li>
+      <li data-go="quiz"><i></i><span>默契</span></li>
+      <li data-go="capsule"><i></i><span>胶囊</span></li>
+      <li data-go="midnight"><i></i><span>零点</span></li>
+      <li data-go="stub"><i></i><span>票根</span></li>
+    </ol>
+  </nav>
+
+  <div id="fx" aria-hidden="true">
+    <div id="wipe"><div class="wipe-body"><div class="wipe-wins"></div><div class="wipe-stripe"></div></div></div>
+    <div id="doors"><i></i><i></i></div>
+  </div>
+
+  <div id="sheet" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="分享">
+      <p class="sheet-title" id="sheet-title">把票发给 TA</p>
+      <p class="mono sheet-sub">链接里带着这张票，TA 打开就能看到。</p>
+      <input id="sheet-url" type="text" readonly aria-label="链接">
+      <div class="row">
+        <button class="btn btn-ink" id="sheet-copy">复制链接</button>
+        <button class="btn btn-ghost" id="sheet-native" hidden>系统分享</button>
+      </div>
+      <button class="link" id="sheet-close">关闭</button>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 零点最后 10 秒：全屏大数字 -->
+<div id="cd-last" aria-hidden="true">
+  <p class="mono cd-last-k">最后 10 秒 · 2026 → 2027</p>
+  <p class="cd-last-n" id="cd-last-n">10</p>
+  <p class="hand cd-last-s">别眨眼，到站就撕票。</p>
+  <div class="cd-last-bar"><i id="cd-last-bar"></i></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ticket.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
