@@ -17,46 +17,36 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch and extract site
-        id: fetch
-        continue-on-error: true
         run: |
-          set +e
-          {
-            echo "== curl =="
-            curl -v -L --retry 2 --max-time 90 -o /tmp/site.zip "https://aka.doubaocdn.com/s/nJJcRfEVun" 2>&1
-            echo "== size =="
-            ls -la /tmp/site.zip
-            echo "== python =="
-            python3 - <<'PY'
-          import urllib.request, zipfile, shutil, os, io, traceback
-          try:
-              url = "https://aka.doubaocdn.com/s/nJJcRfEVun"
-              req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-              data = urllib.request.urlopen(req, timeout=60).read()
-              print("downloaded", len(data))
-              zf = zipfile.ZipFile(io.BytesIO(data))
-              names = zf.namelist()
-              print("entries:", len(names), names[:5])
-              zf.extractall("/tmp/site")
-              src = "/tmp/site/last-train-2026"
-              print("srcdir:", os.path.isdir(src), os.listdir("/tmp/site"))
-              dst = os.getcwd()
-              for root, dirs, files in os.walk(src):
-                  rel = os.path.relpath(root, src)
-                  target_dir = dst if rel == "." else os.path.join(dst, rel)
-                  os.makedirs(target_dir, exist_ok=True)
-                  for f in files:
-                      shutil.copy2(os.path.join(root, f), os.path.join(target_dir, f))
-              open(os.path.join(dst, ".nojekyll"), "w").close()
-              print("copied OK")
-          except Exception:
-              traceback.print_exc()
+          python3 - <<'PY'
+          import urllib.request, zipfile, os, io
+          url = "https://aka.doubaocdn.com/s/nJJcRfEVun"
+          req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+          data = urllib.request.urlopen(req, timeout=120).read()
+          zf = zipfile.ZipFile(io.BytesIO(data))
+          dst = os.getcwd()
+          prefix = "last-train-2026/"
+          count = 0
+          for info in zf.infolist():
+              name = info.filename.replace("\\", "/")
+              if not name.startswith(prefix) or name.endswith("/"):
+                  continue
+              rel = name[len(prefix):]
+              out = os.path.join(dst, *rel.split("/"))
+              os.makedirs(os.path.dirname(out), exist_ok=True)
+              with open(out, "wb") as f:
+                  f.write(zf.read(info))
+              count += 1
+          open(os.path.join(dst, ".nojekyll"), "w").close()
+          log = os.path.join(dst, "deploy-log.txt")
+          if os.path.exists(log):
+              os.remove(log)
+          print("extracted files:", count)
           PY
-          } > deploy-log.txt 2>&1
-          tail -n 40 deploy-log.txt
+          test -f index.html && test -f js/app.js && test -f fonts/serif-500.woff2
+          ls -la
 
-      - name: Commit result
-        if: always()
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -64,6 +54,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "deploy: sync site and log"
+            git commit -m "deploy: 末班车 2026 跨年双人票"
             git push
           fi
