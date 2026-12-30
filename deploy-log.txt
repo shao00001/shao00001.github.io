@@ -1,0 +1,201 @@
+== curl ==
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0* Host aka.doubaocdn.com:443 was resolved.
+* IPv6: 2604:980:3007:124::2a, 2607:a400:c:312::9
+* IPv4: 98.96.213.145, 98.96.242.53
+*   Trying [2604:980:3007:124::2a]:443...
+* Immediate connect fail for 2604:980:3007:124::2a: Network is unreachable
+*   Trying 98.96.213.145:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1572 bytes data]
+* SSL Trust Anchors:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [15 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3692 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=*.doubaocdn.com
+*   start date: Dec  9 00:00:00 2026 GMT
+*   expire date: Jun 25 23:59:59 2027 GMT
+*   issuer: C=US; O=DigiCert Inc; OU=www.digicert.com; CN=GeoTrust TLS RSA CA G1
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "aka.doubaocdn.com" matches cert's "*.doubaocdn.com"
+* SSL certificate verified via OpenSSL.
+* Established connection to aka.doubaocdn.com (98.96.213.145 port 443) from 10.1.0.131 port 55382 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://aka.doubaocdn.com/s/nJJcRfEVun
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: aka.doubaocdn.com]
+* [HTTP/2] [1] [:path: /s/nJJcRfEVun]
+* [HTTP/2] [1] [user-agent: curl/8.18.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /s/nJJcRfEVun HTTP/2
+> Host: aka.doubaocdn.com
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+} [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [249 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [249 bytes data]
+< HTTP/2 302 
+< server: volc-dcdn
+< content-type: application/json
+< content-length: 2
+< location: https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261230180903E22A7A183D0E83DF3DC7&rrcfp=935dee89&x-expires=1799230211&x-signature=IDRa9WftCeLdu5ARRElcZUOPH7M%3D
+< date: Wed, 30 Dec 2026 10:14:04 GMT
+< cache-control: public, max-age=604800
+< x-tt-logid: 20261230181404E28A887298F5E2E2910C
+< server-timing: inner; dur=14, cdn-cache;desc=MISS, origin;dur=288, edge;dur=0, tt_agw; dur=4
+< strict-transport-security: max-age=31536000; includeSubDomains
+< x-tt-trace-host: 01808178b0508bd57f26f9d0345d70b6f66373e4b6d9e11e71bdee03266b9f8617c85d2f81c62a5d01a6454bd6b504f54158ddb8dde7d7fbf73ef55a32805b8a944ea52369c534d58807c47851cb7c310e96ce9c009d4edbcf930f6930b3d74b74
+< x-tt-trace-tag: id=5
+< x-tt-trace-id: 00-261230181404E28A887298F5E2E2910C-68E2EFF9187EAA2E-00
+< x-tt-timestamp: 1798625644.791
+< via: n098-096-213-026.oversea-US-MIO2.Creative
+< x-request-ip: 52.230.178.220
+< x-dsa-trace-id: 179862564460e1b048bdca4fb31ae76205bda5ad7c
+< x-dsa-origin-status: 302
+* Ignoring the response-body
+* setting size while ignoring
+< 
+{ [5 bytes data]
+100      2 100      2   0      0      2      0   00:01           00:01      0100      2 100      2   0      0      2      0   00:01           00:01      0
+* Connection #0 to host aka.doubaocdn.com:443 left intact
+* Issue another request to this URL: 'https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261230180903E22A7A183D0E83DF3DC7&rrcfp=935dee89&x-expires=1799230211&x-signature=IDRa9WftCeLdu5ARRElcZUOPH7M%3D'
+  0      0   0      0   0      0      0      0                              0* Host p6-flow-sign.byteimg.com:443 was resolved.
+* IPv6: 2404:a140:5:5::f6
+* IPv4: 103.198.200.46
+*   Trying [2404:a140:5:5::f6]:443...
+* Immediate connect fail for 2404:a140:5:5::f6: Network is unreachable
+*   Trying 103.198.200.46:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1579 bytes data]
+* SSL Trust Anchors:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [15 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [3687 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / x25519 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=*.byteimg.com
+*   start date: Dec  9 00:00:00 2026 GMT
+*   expire date: Jun 25 23:59:59 2027 GMT
+*   issuer: C=US; O=DigiCert Inc; OU=www.digicert.com; CN=GeoTrust TLS RSA CA G1
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 2: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "p6-flow-sign.byteimg.com" matches cert's "*.byteimg.com"
+* SSL certificate verified via OpenSSL.
+* Established connection to p6-flow-sign.byteimg.com (103.198.200.46 port 443) from 10.1.0.131 port 56050 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261230180903E22A7A183D0E83DF3DC7&rrcfp=935dee89&x-expires=1799230211&x-signature=IDRa9WftCeLdu5ARRElcZUOPH7M%3D
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: p6-flow-sign.byteimg.com]
+* [HTTP/2] [1] [:path: /tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261230180903E22A7A183D0E83DF3DC7&rrcfp=935dee89&x-expires=1799230211&x-signature=IDRa9WftCeLdu5ARRElcZUOPH7M%3D]
+* [HTTP/2] [1] [user-agent: curl/8.18.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20261230180903E22A7A183D0E83DF3DC7&rrcfp=935dee89&x-expires=1799230211&x-signature=IDRa9WftCeLdu5ARRElcZUOPH7M%3D HTTP/2
+> Host: p6-flow-sign.byteimg.com
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+} [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [249 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [249 bytes data]
+  0      0   0      0   0      0      0      0           00:01              0< HTTP/2 200 
+< content-type: application/zip
+< content-length: 921550
+< server: TLB
+< date: Wed, 30 Dec 2026 10:10:21 GMT
+< last-modified: Wed, 30 Dec 2026 10:10:21 GMT
+< expires: Thu, 30 Dec 2027 10:10:21 GMT
+< age: 224
+< cache-control: max-age=31536000
+< accept-ranges: bytes
+< nw-session-id: 202612301810210696BBE7C90C1953F6F2spc4p01ff
+< nw-session-trace: 2026-12-30T18:10:21.945565375+08:00 43
+< x-bdcdn-cache-status: TCP_MISS
+< x-kfc-cachekey: http://ik7evvg4ik/tos-cn-i-ik7evvg4ik/22de32297cd64622b631eb4f3601526f~tplv-a9rns2rl98-image.image
+< x-length: 921550
+< x-powered-by: ImageX
+< x-response-date: Wed, 30 Dec 2026 18:10:21 GMT
+< x-tt-logid: 202612301810210696BBE7C90C1953F6F2
+< via: fdbd:dc02:24:116::33
+< x-request-ip: fdbd:dc02:19:560::208
+< x-tt-trace-tag: id=06;cdn-cache=hit;type=static
+< x-response-cinfo: fdbd:dc02:19:560::208
+< x-response-cache: miss
+< server-timing: inner; dur=62
+< x-tt-trace-host: 01db1cb380388114767118e0a5cb1d0441451ceb15014c54c0710cc06df65ef54191f149f25c5fc92777056d526f546c7aa784b9bf24c38bf4247f0eab1d1cdb10d944f7f64d3038a5ccd30236a480fb055bd4a03cb13342c169dbf541055ed5406d3a1c93df552601b15f5d2ea9effdc0
+< x-tt-trace-id: 00-2612301810210696BBE7C90C1953F6F2-42867C796B2B893D-00
+< x-link-via: xg21:443;xg34:443;yancmp15:443;
+< x-cache-status: HIT from KS-CLOUD-YANC-MP-15-04
+< x-cache-status: MISS from KS-CLOUD-XG-FOREIGN-34-03
+< x-cache-status: HIT from KS-CLOUD-XG-FOREIGN-21-02-L
+< x-b2f-cc: 31536000
+< access-control-allow-origin: *
+< access-control-expose-headers: Accept-Ranges,Content-Range
+< x-tt-supplier-id: 0_3
+< x-cdn-request-id: 9ca892dd8c351167338808df47f452c9
+< content-security-policy:  worker-src 'none'
+< 
+{ [8192 bytes data]
+100 899.9k 100 899.9k   0      0 322.3k      0   00:02   00:02         475.9k100 899.9k 100 899.9k   0      0 322.3k      0   00:02   00:02         475.9k100 899.9k 100 899.9k   0      0 322.3k      0   00:02   00:02         475.9k
+* Connection #1 to host p6-flow-sign.byteimg.com:443 left intact
+== size ==
+-rw-r--r-- 1 runner runner 921550 Dec 30 10:14 /tmp/site.zip
+== python ==
+downloaded 921550
+entries: 13 ['last-train-2026\\index.html', 'last-train-2026\\README.md', 'last-train-2026\\css\\style.css', 'last-train-2026\\fonts\\hand.woff2', 'last-train-2026\\fonts\\OFL-LXGWWenKai.txt']
+srcdir: False ['last-train-2026\\fonts\\serif-500.woff2', 'last-train-2026\\fonts\\OFL-NotoSerifSC.txt', 'last-train-2026\\fonts\\OFL-LXGWWenKai.txt', 'last-train-2026\\fonts\\serif-300.woff2', 'last-train-2026\\js\\fx.js', 'last-train-2026\\js\\ticket.js', 'last-train-2026\\js\\sound.js', 'last-train-2026\\js\\app.js', 'last-train-2026\\index.html', 'last-train-2026\\js\\data.js', 'last-train-2026\\README.md', 'last-train-2026\\css\\style.css', 'last-train-2026\\fonts\\hand.woff2']
+copied OK
